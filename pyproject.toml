@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Supply-chain poisoning signal diff between two SBOM snapshots"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 sbom-poison-diff = "sbom_poison_diff.__main__:main"

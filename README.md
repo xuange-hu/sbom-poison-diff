@@ -4,6 +4,13 @@
 
 零依赖，吃 CycloneDX `components` / SPDX `packages`，不是通用 "what changed" 罗列，而是聚焦 npm 投毒这类真实攻击模式。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/sbom-poison-diff.git"
+sbom-poison-diff --help  # 装完直接可用；不想装就用 python -m sbom_poison_diff
+```
+
 ## 3 步跑通
 
 ```bash
