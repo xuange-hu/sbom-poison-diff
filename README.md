@@ -1,4 +1,5 @@
 # sbom-poison-diff
+[![ci](https://github.com/xuange-hu/sbom-poison-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/sbom-poison-diff/actions/workflows/ci.yml)
 
 **对比两个版本的 SBOM，只报「投毒信号」——版本回退、维护者突变、同版本哈希变化、无归属新依赖。**
 
