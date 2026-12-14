@@ -24,9 +24,8 @@ python -m sbom_poison_diff --before /tmp/old.json --after /tmp/new.json --format
 
 ```
 sbom-poison-diff: 2 signal(s), 1 added, 0 removed
-  high     publisher_change            pkg: 'old-author' -> 'new-maintainer'
-  low      new_unattributed_component  evil-pkg: new component v0.1 has no publisher/supplier
-note: signals are review candidates: legitimate version bumps and re-publishes can match
+  high     publisher_change           pkg: 'old-author' -> 'new-maintainer'
+  low      new_unattributed_component evil-pkg: new component v0.1 has no publisher/supplier
 ```
 
 ## 为什么不一样
@@ -39,7 +38,7 @@ note: signals are review candidates: legitimate version bumps and re-publishes c
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
