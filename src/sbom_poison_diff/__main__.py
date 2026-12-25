@@ -25,10 +25,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--format", choices=("text", "json"), default="text")
     args = ap.parse_args(argv)
 
-    with open(args.before, encoding="utf-8") as fh:
-        before = load_components(json.load(fh))
-    with open(args.after, encoding="utf-8") as fh:
-        after = load_components(json.load(fh))
+    try:
+        with open(args.before, encoding="utf-8") as fh:
+            before = load_components(json.load(fh))
+        with open(args.after, encoding="utf-8") as fh:
+            after = load_components(json.load(fh))
+    except (OSError, ValueError) as exc:
+        print(f"sbom-poison-diff: error: {exc}", file=sys.stderr)
+        return 2
     report = compare(before, after)
 
     if args.format == "json":

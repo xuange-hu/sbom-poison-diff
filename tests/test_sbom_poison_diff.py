@@ -63,3 +63,7 @@ def test_cli_formats_agree(tmp_path):
     assert txt.returncode == js.returncode == 0
     data = json.loads(js.stdout)
     assert data["signal_count"] == txt.stdout.count("publisher_change")
+
+def test_missing_or_invalid_input_exits_two(tmp_path):
+    from sbom_poison_diff.__main__ import main
+    assert main(['--before', str(tmp_path / 'missing-input'), '--after', str(tmp_path / 'missing-input')]) == 2
